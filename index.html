@@ -313,12 +313,12 @@
     /* Segmented View Switcher */
     .switcher {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: 1fr 1fr 1fr;
       padding: 4px;
       border-radius: 14px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      gap: 3px;
+      gap: 4px;
     }
 
     .switch-btn {
@@ -327,21 +327,16 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 6px;
       cursor: pointer;
       white-space: nowrap;
-      padding: 0 4px;
-      position: relative;
+      padding: 0 6px;
       transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    @media (min-width: 480px) {
-      .switch-btn { font-size: 0.84rem; gap: 6px; padding: 0 6px; }
     }
 
     .switch-btn:hover { color: var(--text); }
@@ -351,257 +346,6 @@
       color: var(--text);
       box-shadow: var(--shadow-xs);
     }
-
-    .lock-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--danger);
-      animation: pulse 1.4s ease-in-out infinite;
-    }
-
-    /* Strict Focus Lock View */
-    .lock-notice {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--warn-soft);
-      border: 1px solid color-mix(in srgb, var(--warn) 24%, transparent);
-      font-size: 0.76rem;
-      line-height: 1.65;
-      color: var(--text);
-      display: flex;
-      gap: 9px;
-      align-items: flex-start;
-    }
-
-    .lock-notice svg { color: var(--warn); flex-shrink: 0; margin-top: 2px; }
-
-    .lock-card {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .lock-head-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .lock-head-row h2 { margin: 0; font-size: 0.96rem; font-weight: 800; }
-
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    @media (min-width: 520px) {
-      .apps-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .app-chip {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.14s ease;
-    }
-
-    .app-chip:hover { border-color: var(--border-strong); }
-    .app-chip.selected {
-      background: var(--danger-soft);
-      border-color: var(--danger);
-      color: var(--text);
-    }
-
-    .app-chip-dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .app-chip-name {
-      flex: 1;
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .app-chip-check {
-      width: 16px;
-      height: 16px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border-strong);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: transparent;
-      font-size: 0.65rem;
-    }
-
-    .app-chip.selected .app-chip-check {
-      background: var(--danger);
-      border-color: var(--danger);
-      color: #fff;
-    }
-
-    .custom-app-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .custom-app-row input { flex: 1; min-width: 0; }
-
-    .lock-submit-btn {
-      width: 100%;
-      height: 48px;
-      border-radius: 14px;
-      border: none;
-      background: var(--danger);
-      color: #fff;
-      font-size: 0.92rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: filter 0.15s ease, transform 0.1s ease;
-    }
-
-    .lock-submit-btn:hover { filter: brightness(1.06); }
-    .lock-submit-btn:active { transform: scale(0.98); }
-    .lock-submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    /* Active Un-cancellable Lock Card */
-    .active-lock-card {
-      padding: 26px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 16px;
-      border: 1.5px solid var(--danger);
-      background: linear-gradient(180deg, var(--danger-soft), var(--surface));
-    }
-
-    .lock-shield {
-      width: 56px;
-      height: 56px;
-      border-radius: 999px;
-      background: var(--danger);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 22px rgba(185, 28, 28, 0.28);
-    }
-
-    .active-lock-time {
-      font-size: 2.7rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      line-height: 1.05;
-      direction: ltr;
-      color: var(--text);
-    }
-
-    .active-lock-sub {
-      margin: 0;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .active-lock-bar {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--border);
-      overflow: hidden;
-    }
-
-    #lock-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--danger);
-      border-radius: 999px;
-      transition: width 0.4s linear;
-    }
-
-    .locked-apps-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-    }
-
-    .locked-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .strict-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--danger-soft);
-      color: var(--danger);
-      font-size: 0.74rem;
-      font-weight: 800;
-    }
-
-    .guide-card {
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .guide-card h3 { margin: 0; font-size: 0.88rem; font-weight: 800; }
-
-    .guide-item {
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--surface-subtle);
-      font-size: 0.77rem;
-      line-height: 1.65;
-      color: var(--text);
-    }
-
-    .guide-item strong { color: var(--primary); }
 
     /* Photos Gallery View */
     .photos-header {
@@ -1646,14 +1390,6 @@
         </svg>
         صوري
       </button>
-      <button type="button" role="tab" id="tab-lock" class="switch-btn" aria-selected="false">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        </svg>
-        القفل
-        <span id="lock-live-dot" class="lock-dot hidden" aria-hidden="true"></span>
-      </button>
     </nav>
 
     <!-- ==================== VIEW 1: TASKS ==================== -->
@@ -1915,117 +1651,6 @@
       <div id="gallery-grid" class="gallery-grid" aria-live="polite"></div>
     </section>
 
-    <!-- ==================== VIEW 4: STRICT FOCUS LOCK ==================== -->
-    <section id="view-lock" class="view hidden" aria-label="قفل التشتت الصارم">
-      <!-- Honest technical notice -->
-      <div class="lock-notice">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-        </svg>
-        <span>
-          <strong>توضيح صريح:</strong> تطبيقات الويب (المتصفح) لا تستطيع منع فتح تطبيقات الموبايل الأخرى تقنياً لأن أندرويد وآيفون يمنعان ذلك للأمان. ده <strong>مؤقت التزام صارم لا يمكن إلغاؤه</strong> داخل التطبيق حتى ينتهي الوقت، وتحت هتلاقي خطوات <strong>القفل الحقيقي</strong> لتطبيقات السوشيال على موبايلك.
-        </span>
-      </div>
-
-      <!-- Setup State (shown when NO lock is active) -->
-      <div id="lock-setup-card" class="card lock-card">
-        <div class="lock-head-row">
-          <h2>اختر التطبيقات اللي هتقفلها</h2>
-          <div style="display:flex;gap:4px;">
-            <button type="button" id="btn-lock-all" class="foot-btn">تحديد الكل</button>
-            <button type="button" id="btn-lock-none" class="foot-btn">إلغاء الكل</button>
-          </div>
-        </div>
-
-        <div id="apps-grid" class="apps-grid"></div>
-
-        <form id="custom-app-form" class="custom-app-row">
-          <input id="custom-app-input" type="text" class="field-input" placeholder="أضف تطبيق آخر (مثال: تيك توك، لعبة...)" maxlength="30" />
-          <button type="submit" class="btn-ghost" style="white-space:nowrap;">+ إضافة</button>
-        </form>
-
-        <div style="height:1px;background:var(--border);"></div>
-
-        <div class="lock-head-row">
-          <h2>حدد وقت القفل</h2>
-          <div class="mode-pills" role="tablist">
-            <button type="button" class="mode-btn active" data-lmode="duration">بالمدة</button>
-            <button type="button" class="mode-btn" data-lmode="until">لساعة محددة</button>
-          </div>
-        </div>
-
-        <!-- Duration mode -->
-        <div id="lock-duration-wrap" style="display:flex;flex-direction:column;gap:12px;">
-          <div class="presets" id="lock-presets">
-            <button type="button" class="preset-chip" data-lmin="15">15 د</button>
-            <button type="button" class="preset-chip active" data-lmin="30">30 د</button>
-            <button type="button" class="preset-chip" data-lmin="60">1 ساعة</button>
-            <button type="button" class="preset-chip" data-lmin="120">2 ساعة</button>
-            <button type="button" class="preset-chip" data-lmin="240">4 ساعات</button>
-          </div>
-          <div class="slider-wrap">
-            <input id="lock-slider" type="range" min="1" max="480" value="30" />
-            <input id="lock-minutes-input" type="number" min="1" max="480" value="30" class="min-box tabular" aria-label="مدة القفل بالدقائق" />
-          </div>
-        </div>
-
-        <!-- Until clock time mode -->
-        <div id="lock-until-wrap" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-          <span class="ctrl-label">يُفتح تلقائياً الساعة:</span>
-          <input id="lock-until-input" type="time" class="field-input tabular" style="font-size:0.95rem;font-weight:700;" />
-        </div>
-
-        <button type="button" id="btn-start-strict-lock" class="lock-submit-btn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-          تفعيل القفل الصارم (بدون إلغاء)
-        </button>
-      </div>
-
-      <!-- Active Strict Lock State (NO cancel button until time ends!) -->
-      <div id="lock-active-card" class="card active-lock-card hidden">
-        <div class="lock-shield" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-        </div>
-        <span class="strict-badge">وضع القفل الصارم مُفعّل • لا يمكن الإلغاء</span>
-        <div id="active-lock-countdown" class="active-lock-time tabular">00:30:00</div>
-        <p id="active-lock-until-label" class="active-lock-sub"></p>
-
-        <div class="active-lock-bar">
-          <div id="lock-progress-fill"></div>
-        </div>
-
-        <div class="locked-apps-pills" id="locked-apps-display"></div>
-
-        <p style="margin:2px 0 0;font-size:0.78rem;color:var(--muted);line-height:1.6;">
-          حتى لو قفلت التطبيق أو حدثت الصفحة، الوقت هيفضل شغال لحد ما يخلص.<br/>
-          ارجع ركّز في <strong>المهام</strong> أو <strong>المؤقت</strong> لحد ما الوقت ينتهي!
-        </p>
-      </div>
-
-      <!-- Today's lock sessions summary -->
-      <div class="study-stat-box">
-        <span id="stat-locks-today" class="study-stat-val tabular">0</span>
-        <span class="study-stat-lbl">جلسات التزام مكتملة اليوم</span>
-      </div>
-
-      <!-- Real OS-level App Blocking Guide -->
-      <div class="card guide-card">
-        <h3>عايز تقفل تطبيقات الموبايل فعلياً (بدون إلغاء)؟</h3>
-        <div class="guide-item">
-          <strong>أندرويد (Android):</strong> نزّل تطبيق <strong>Stay Focused</strong> أو <strong>AppBlock</strong> من Google Play ← اختر تطبيقات السوشيال ← فعّل <strong>Strict Mode (الوضع الصارم)</strong>، بيمنع فتح التطبيقات وحذفها أو إلغاء المؤقت لحد ما الوقت يخلص فعلاً.
-        </div>
-        <div class="guide-item">
-          <strong>آيفون / آيباد (iOS):</strong> افتح <strong>الإعدادات ← مدة استخدام الجهاز (Screen Time) ← حدود التطبيقات</strong> (مع رمز مرور يمسكه حد تثق فيه)، أو استخدم <strong>Opal</strong> / <strong>ScreenZen</strong> مع تفعيل <strong>Deep Focus</strong>.
-        </div>
-      </div>
-    </section>
-
     <!-- Minimal Footer -->
     <footer>
       <span>يعمل أوفلاين • حفظ تلقائي على جهازك</span>
@@ -2124,24 +1749,6 @@
           <button type="submit" class="btn-primary">حفظ</button>
         </div>
       </form>
-    </div>
-  </div>
-
-  <!-- Confirm Strict Lock Modal -->
-  <div id="lock-confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lock-confirm-title">
-    <div class="card modal" style="max-width:390px;text-align:center;">
-      <div class="lock-shield" style="margin:0 auto;width:48px;height:48px;" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        </svg>
-      </div>
-      <h2 id="lock-confirm-title" style="margin:0;font-size:1.05rem;font-weight:800;">تأكيد القفل الصارم</h2>
-      <p id="lock-confirm-desc" style="margin:0;font-size:0.84rem;color:var(--muted);line-height:1.6;"></p>
-      <div class="modal-actions" style="justify-content:center;">
-        <button type="button" id="lock-confirm-cancel" class="btn-ghost">تراجع</button>
-        <button type="button" id="lock-confirm-go" class="btn-primary" style="background:var(--danger);color:#fff;">نعم، ابدأ القفل</button>
-      </div>
     </div>
   </div>
 
@@ -2284,42 +1891,34 @@
         }
       });
 
-      // Tabs (Tasks vs Study Timer vs My Photos vs Strict Focus Lock)
+      // Tabs (Tasks vs Study Timer vs My Photos)
       const tabTasks = document.getElementById('tab-tasks');
       const tabTimer = document.getElementById('tab-timer');
       const tabPhotos = document.getElementById('tab-photos');
-      const tabLock = document.getElementById('tab-lock');
       const viewTasks = document.getElementById('view-tasks');
       const viewTimer = document.getElementById('view-timer');
       const viewPhotos = document.getElementById('view-photos');
-      const viewLock = document.getElementById('view-lock');
 
       function switchView(name) {
         const isTasks = name === 'tasks';
         const isTimer = name === 'timer';
         const isPhotos = name === 'photos';
-        const isLock = name === 'lock';
         tabTasks.classList.toggle('active', isTasks);
         tabTimer.classList.toggle('active', isTimer);
         tabPhotos.classList.toggle('active', isPhotos);
-        tabLock.classList.toggle('active', isLock);
         tabTasks.setAttribute('aria-selected', String(isTasks));
         tabTimer.setAttribute('aria-selected', String(isTimer));
         tabPhotos.setAttribute('aria-selected', String(isPhotos));
-        tabLock.setAttribute('aria-selected', String(isLock));
         viewTasks.classList.toggle('hidden', !isTasks);
         viewTimer.classList.toggle('hidden', !isTimer);
         viewPhotos.classList.toggle('hidden', !isPhotos);
-        viewLock.classList.toggle('hidden', !isLock);
         if (isTimer) syncLinkedTaskOptions();
         if (isPhotos && typeof renderGallery === 'function') renderGallery();
-        if (isLock && typeof renderLockUI === 'function') renderLockUI();
       }
 
       tabTasks.addEventListener('click', () => switchView('tasks'));
       tabTimer.addEventListener('click', () => switchView('timer'));
       tabPhotos.addEventListener('click', () => switchView('photos'));
-      tabLock.addEventListener('click', () => switchView('lock'));
 
       // ==================== TASKS STATE ====================
       let tasks = [];
@@ -3424,331 +3023,6 @@
         showToast('تم حفظ العنوان');
       });
 
-      // ==================== STRICT FOCUS LOCK ====================
-      const LOCK_KEY = 'dr_abdullah_strict_lock_v1';
-      const LOCK_APPS_KEY = 'dr_abdullah_lock_apps_v1';
-      const LOCK_STATS_KEY = 'dr_abdullah_lock_stats_v1';
-
-      const DEFAULT_SOCIAL_APPS = [
-        { id: 'ig', name: 'إنستجرام', badge: 'IG', color: '#E1306C', selected: true },
-        { id: 'tt', name: 'تيك توك', badge: 'TT', color: '#111827', selected: true },
-        { id: 'fb', name: 'فيسبوك', badge: 'FB', color: '#1877F2', selected: true },
-        { id: 'yt', name: 'يوتيوب', badge: 'YT', color: '#FF0000', selected: true },
-        { id: 'x', name: 'X / تويتر', badge: 'X', color: '#0f172a', selected: true },
-        { id: 'wa', name: 'واتساب', badge: 'WA', color: '#16a34a', selected: false },
-        { id: 'sc', name: 'سناب شات', badge: 'SC', color: '#ca8a04', selected: true },
-        { id: 'tg', name: 'تيليجرام', badge: 'TG', color: '#0284c7', selected: false },
-        { id: 'msg', name: 'ماسنجر', badge: 'M', color: '#2563eb', selected: false }
-      ];
-
-      let lockApps = [];
-      let activeLock = null; // { startTime, endTime, apps: [{name, badge, color}] }
-      let lockMode = 'duration'; // duration | until
-      let lockDurationMin = 30;
-      let lockTickId = null;
-
-      const lockLiveDot = document.getElementById('lock-live-dot');
-      const lockSetupCard = document.getElementById('lock-setup-card');
-      const lockActiveCard = document.getElementById('lock-active-card');
-      const appsGrid = document.getElementById('apps-grid');
-      const customAppForm = document.getElementById('custom-app-form');
-      const customAppInput = document.getElementById('custom-app-input');
-      const lockModeBtns = document.querySelectorAll('[data-lmode]');
-      const lockDurationWrap = document.getElementById('lock-duration-wrap');
-      const lockUntilWrap = document.getElementById('lock-until-wrap');
-      const lockSlider = document.getElementById('lock-slider');
-      const lockMinutesInput = document.getElementById('lock-minutes-input');
-      const lockPresets = document.querySelectorAll('[data-lmin]');
-      const lockUntilInput = document.getElementById('lock-until-input');
-      const btnStartStrictLock = document.getElementById('btn-start-strict-lock');
-      const activeLockCountdown = document.getElementById('active-lock-countdown');
-      const activeLockUntilLabel = document.getElementById('active-lock-until-label');
-      const lockProgressFill = document.getElementById('lock-progress-fill');
-      const lockedAppsDisplay = document.getElementById('locked-apps-display');
-      const statLocksTodayEl = document.getElementById('stat-locks-today');
-
-      const lockConfirmModal = document.getElementById('lock-confirm-modal');
-      const lockConfirmDesc = document.getElementById('lock-confirm-desc');
-      const lockConfirmCancel = document.getElementById('lock-confirm-cancel');
-      const lockConfirmGo = document.getElementById('lock-confirm-go');
-
-      let pendingLockPayload = null;
-
-      function loadLockApps() {
-        try {
-          const raw = localStorage.getItem(LOCK_APPS_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length) {
-              lockApps = parsed;
-              return;
-            }
-          }
-        } catch {}
-        lockApps = DEFAULT_SOCIAL_APPS.map(a => ({ ...a }));
-      }
-
-      function saveLockApps() {
-        try { localStorage.setItem(LOCK_APPS_KEY, JSON.stringify(lockApps)); } catch {}
-      }
-
-      function loadLockStats() {
-        const td = todayStr();
-        try {
-          const s = JSON.parse(localStorage.getItem(LOCK_STATS_KEY) || '{}');
-          if (s.date === td) return Number(s.count) || 0;
-        } catch {}
-        return 0;
-      }
-
-      function incLockStats() {
-        const td = todayStr();
-        const next = loadLockStats() + 1;
-        try { localStorage.setItem(LOCK_STATS_KEY, JSON.stringify({ date: td, count: next })); } catch {}
-        statLocksTodayEl.textContent = String(next);
-      }
-
-      function loadActiveLock() {
-        try {
-          const raw = localStorage.getItem(LOCK_KEY);
-          if (!raw) return null;
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.endTime && parsed.endTime > Date.now()) {
-            return parsed;
-          }
-          // Expired while closed — clear cleanly
-          localStorage.removeItem(LOCK_KEY);
-        } catch {}
-        return null;
-      }
-
-      function saveActiveLock(obj) {
-        try {
-          if (obj) localStorage.setItem(LOCK_KEY, JSON.stringify(obj));
-          else localStorage.removeItem(LOCK_KEY);
-        } catch {}
-      }
-
-      function fmtHMS(ms) {
-        const total = Math.max(0, Math.ceil(ms / 1000));
-        const h = Math.floor(total / 3600);
-        const m = Math.floor((total % 3600) / 60);
-        const s = total % 60;
-        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-      }
-
-      function fmtDurationArabic(mins) {
-        if (mins < 60) return `${mins} دقيقة`;
-        const h = Math.floor(mins / 60);
-        const m = mins % 60;
-        const hLbl = h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : `${h} ساعات`;
-        return m > 0 ? `${hLbl} و ${m} دقيقة` : hLbl;
-      }
-
-      function renderAppsGrid() {
-        appsGrid.innerHTML = '';
-        lockApps.forEach(app => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `app-chip${app.selected ? ' selected' : ''}`;
-          btn.dataset.appid = app.id;
-          btn.innerHTML = `
-            <span class="app-chip-dot" style="background:${esc(app.color)};">${esc(app.badge)}</span>
-            <span class="app-chip-name">${esc(app.name)}</span>
-            <span class="app-chip-check">${app.selected ? '✓' : ''}</span>
-          `;
-          appsGrid.appendChild(btn);
-        });
-        const selCount = lockApps.filter(a => a.selected).length;
-        btnStartStrictLock.disabled = selCount === 0;
-      }
-
-      function setDefaultUntilTime() {
-        const d = new Date(Date.now() + 60 * 60 * 1000);
-        lockUntilInput.value = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-      }
-
-      function setLockMinutes(m) {
-        const val = Math.min(480, Math.max(1, Math.round(Number(m) || 30)));
-        lockDurationMin = val;
-        lockSlider.value = String(val);
-        lockMinutesInput.value = String(val);
-        lockPresets.forEach(c => c.classList.toggle('active', Number(c.dataset.lmin) === val));
-      }
-
-      function computePendingLockMs() {
-        if (lockMode === 'duration') {
-          return lockDurationMin * 60 * 1000;
-        }
-        const raw = lockUntilInput.value;
-        if (!raw) return 0;
-        const [hh, mm] = raw.split(':').map(Number);
-        const now = new Date();
-        const target = new Date();
-        target.setHours(hh, mm, 0, 0);
-        if (target.getTime() <= now.getTime() + 10000) {
-          target.setDate(target.getDate() + 1);
-        }
-        // Cap at 8 hours max for safety
-        const diff = target.getTime() - now.getTime();
-        return Math.min(diff, 480 * 60 * 1000);
-      }
-
-      function startLockTick() {
-        if (lockTickId) clearInterval(lockTickId);
-        lockTickId = setInterval(() => {
-          if (!activeLock) {
-            clearInterval(lockTickId);
-            lockTickId = null;
-            return;
-          }
-          const remaining = activeLock.endTime - Date.now();
-          if (remaining <= 0) {
-            clearInterval(lockTickId);
-            lockTickId = null;
-            activeLock = null;
-            saveActiveLock(null);
-            incLockStats();
-            playChime();
-            showToast('انتهى وقت القفل! تقدر تستخدم تطبيقاتك دلوقتي 🎉');
-            renderLockUI();
-            return;
-          }
-          updateActiveLockTick();
-        }, 500);
-      }
-
-      function updateActiveLockTick() {
-        if (!activeLock) return;
-        const now = Date.now();
-        const remaining = Math.max(0, activeLock.endTime - now);
-        const total = Math.max(1, activeLock.endTime - activeLock.startTime);
-        const elapsedPct = Math.min(100, Math.max(0, ((total - remaining) / total) * 100));
-        activeLockCountdown.textContent = fmtHMS(remaining);
-        lockProgressFill.style.width = `${elapsedPct}%`;
-      }
-
-      function renderLockUI() {
-        statLocksTodayEl.textContent = String(loadLockStats());
-        activeLock = loadActiveLock();
-        const isLocked = Boolean(activeLock);
-
-        lockLiveDot.classList.toggle('hidden', !isLocked);
-        lockSetupCard.classList.toggle('hidden', isLocked);
-        lockActiveCard.classList.toggle('hidden', !isLocked);
-
-        if (isLocked) {
-          const endDate = new Date(activeLock.endTime);
-          activeLockUntilLabel.textContent = `يُفتح تلقائياً الساعة ${endDate.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' })}`;
-          lockedAppsDisplay.innerHTML = '';
-          (activeLock.apps || []).forEach(a => {
-            const pill = document.createElement('span');
-            pill.className = 'locked-pill';
-            pill.innerHTML = `<span style="width:8px;height:8px;border-radius:999px;background:${esc(a.color)};box-shadow:0 0 0 1px rgba(148,163,184,0.38);display:inline-block;flex-shrink:0;"></span>${esc(a.name)}`;
-            lockedAppsDisplay.appendChild(pill);
-          });
-          updateActiveLockTick();
-          startLockTick();
-        } else {
-          renderAppsGrid();
-        }
-      }
-
-      appsGrid.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-appid]');
-        if (!btn) return;
-        const app = lockApps.find(a => a.id === btn.dataset.appid);
-        if (!app) return;
-        app.selected = !app.selected;
-        saveLockApps();
-        renderAppsGrid();
-      });
-
-      document.getElementById('btn-lock-all').addEventListener('click', () => {
-        lockApps.forEach(a => { a.selected = true; });
-        saveLockApps();
-        renderAppsGrid();
-      });
-      document.getElementById('btn-lock-none').addEventListener('click', () => {
-        lockApps.forEach(a => { a.selected = false; });
-        saveLockApps();
-        renderAppsGrid();
-      });
-
-      customAppForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = customAppInput.value.trim();
-        if (!name) return;
-        const palette = ['#0f766e', '#7c3aed', '#db2777', '#d97706', '#0284c7', '#4f46e5'];
-        const color = palette[lockApps.length % palette.length];
-        const badge = name.slice(0, 2).toUpperCase();
-        lockApps.push({ id: 'c-' + Date.now(), name, badge, color, selected: true });
-        saveLockApps();
-        customAppInput.value = '';
-        renderAppsGrid();
-        showToast(`تمت إضافة ${name}`);
-      });
-
-      lockModeBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          lockMode = btn.dataset.lmode;
-          lockModeBtns.forEach(b => b.classList.toggle('active', b === btn));
-          lockDurationWrap.classList.toggle('hidden', lockMode !== 'duration');
-          lockUntilWrap.classList.toggle('hidden', lockMode !== 'until');
-        });
-      });
-
-      lockPresets.forEach(btn => btn.addEventListener('click', () => setLockMinutes(btn.dataset.lmin)));
-      lockSlider.addEventListener('input', () => setLockMinutes(lockSlider.value));
-      lockMinutesInput.addEventListener('change', () => setLockMinutes(lockMinutesInput.value));
-
-      btnStartStrictLock.addEventListener('click', () => {
-        const selected = lockApps.filter(a => a.selected);
-        if (!selected.length) {
-          showToast('اختر تطبيق واحد على الأقل');
-          return;
-        }
-        const durationMs = computePendingLockMs();
-        if (durationMs < 60 * 1000) {
-          showToast('اختر وقتاً أكبر من دقيقة');
-          return;
-        }
-        const mins = Math.round(durationMs / 60000);
-        const endDate = new Date(Date.now() + durationMs);
-        const endClock = endDate.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
-
-        pendingLockPayload = {
-          startTime: Date.now(),
-          endTime: Date.now() + durationMs,
-          apps: selected.map(a => ({ name: a.name, badge: a.badge, color: a.color }))
-        };
-
-        lockConfirmDesc.innerHTML = `سيتم قفل <strong>${selected.length} تطبيقات</strong> لمدة <strong>${fmtDurationArabic(mins)}</strong> (حتى الساعة <strong>${endClock}</strong>).<br/>بمجرد البدء <strong>لن يظهر زر إلغاء</strong> حتى ينتهي الوقت.`;
-        lockConfirmModal.classList.remove('hidden');
-      });
-
-      const closeLockConfirm = () => {
-        pendingLockPayload = null;
-        lockConfirmModal.classList.add('hidden');
-      };
-      lockConfirmCancel.addEventListener('click', closeLockConfirm);
-      lockConfirmModal.addEventListener('click', (e) => { if (e.target === lockConfirmModal) closeLockConfirm(); });
-
-      lockConfirmGo.addEventListener('click', () => {
-        if (!pendingLockPayload) return;
-        const now = Date.now();
-        const dur = pendingLockPayload.endTime - pendingLockPayload.startTime;
-        activeLock = {
-          startTime: now,
-          endTime: now + dur,
-          apps: pendingLockPayload.apps
-        };
-        saveActiveLock(activeLock);
-        closeLockConfirm();
-        renderLockUI();
-        showToast('بدأ القفل الصارم — بالتوفيق في المذاكرة!');
-      });
-
       // Init
       loadTasks();
       renderTasks();
@@ -3756,10 +3030,6 @@
       renderPresets();
       renderTimerUI();
       loadPhotos().then(renderGallery);
-      loadLockApps();
-      setDefaultUntilTime();
-      setLockMinutes(30);
-      renderLockUI();
     })();
   </script>
 </body>
