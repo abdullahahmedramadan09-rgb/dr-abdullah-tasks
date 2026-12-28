@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dr-abdullah-tasks-v3';
+const CACHE_NAME = 'dr-abdullah-tasks-v4';
 const ASSETS = [
   './',
   './index.html',
