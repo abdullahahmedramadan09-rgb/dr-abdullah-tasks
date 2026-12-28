@@ -1,11 +1,13 @@
-const CACHE_NAME = 'dr-abdullah-tasks-v2';
+const CACHE_NAME = 'dr-abdullah-tasks-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './avatar.jpg',
+  './study-desk.jpg'
 ];
 
 self.addEventListener('install', (event) => {
