@@ -1,14 +1,14 @@
 {
-  "name": "Dr. Abdullah — المهام الشخصية",
+  "name": "Dr. Abdullah — مهام ومذاكرة",
   "short_name": "Dr. Abdullah",
-  "description": "تطبيق مهام شخصي منظم وبسيط خاص بـ Dr. Abdullah يعمل أوفلاين على الموبايل والكمبيوتر.",
+  "description": "تطبيق مهام ومؤقت مذاكرة بسيط وجميل خاص بـ Dr. Abdullah يعمل أوفلاين.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f8fafc",
+  "background_color": "#fafaf8",
   "theme_color": "#0f766e",
   "icons": [
     {

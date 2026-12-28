@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dr-abdullah-tasks-v1';
+const CACHE_NAME = 'dr-abdullah-tasks-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -26,8 +26,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
+      const fetchPromise = fetch(event.request)
         .then((response) => {
           if (response && response.status === 200 && response.type === 'basic') {
             const copy = response.clone();
@@ -35,7 +34,8 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match('./index.html'));
+        .catch(() => cached || caches.match('./index.html'));
+      return cached || fetchPromise;
     })
   );
 });
